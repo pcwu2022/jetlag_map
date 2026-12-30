@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "demo",
+  "number": 1,
+  "title": "Demo — Fictional Route",
+  "description": "Clearly fictional sample data for interface development. It does not describe a Jet Lag season.",
+  "timeZone": "UTC",
+  "startTime": "2024-01-01T09:00:00Z",
+  "endTime": "2024-01-01T15:00:00Z",
+  "players": [
+    { "id": "adam", "name": "Adam", "color": "#E4572E", "portrait": "/images/players/adam.svg", "alt": "Adam portrait placeholder" },
+    { "id": "sam", "name": "Sam", "color": "#2E86AB", "portrait": "/images/players/sam.svg", "alt": "Sam portrait placeholder" },
+    { "id": "ben", "name": "Ben", "color": "#59A14F", "portrait": "/images/players/ben.svg", "alt": "Ben portrait placeholder" }
+  ],
+  "places": [
+    { "id": "place-london", "name": "Fictional London Stop", "coordinates": [-0.1276, 51.5072], "description": "Illustrative starting location." },
+    { "id": "place-paris", "name": "Fictional Paris Stop", "coordinates": [2.3522, 48.8566], "description": "Illustrative middle location." },
+    { "id": "place-brussels", "name": "Fictional Brussels Stop", "coordinates": [4.3517, 50.8503], "description": "Illustrative end location." }
+  ],
+  "events": [
+    { "id": "demo-e001", "time": "2024-01-01T09:00:00Z", "placeId": "place-london", "players": ["adam", "sam"], "episode": 1, "label": "Group arrives" },
+    { "id": "demo-e002", "time": "2024-01-01T10:30:00Z", "placeId": "place-paris", "players": ["ben"], "episode": 1, "label": "Ben moves" },
+    { "id": "demo-e003", "time": "2024-01-01T12:00:00Z", "placeId": "place-brussels", "players": ["adam"], "episode": 2, "label": "Adam moves" },
+    { "id": "demo-e004", "time": "2024-01-01T13:30:00Z", "placeId": "place-brussels", "players": ["sam", "ben"], "episode": 2, "label": "Sam and Ben move" }
+  ]
+}

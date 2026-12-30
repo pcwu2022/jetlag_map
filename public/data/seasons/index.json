@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "seasons": [
+    {
+      "id": "demo",
+      "number": 1,
+      "title": "Demo — Fictional Route",
+      "file": "demo.json",
+      "startTime": "2024-01-01T09:00:00Z",
+      "endTime": "2024-01-01T15:00:00Z",
+      "status": "demo"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+:root { font-family: Inter, system-ui, -apple-system, sans-serif; color: #111827; background: #111827; }
+* { box-sizing: border-box; }
+html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+button, select, input { font: inherit; }
+#map { position: absolute; inset: 0; }
+.panel {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+  backdrop-filter: blur(10px);
+}
+.season-picker { position: absolute; top: 16px; left: 16px; display: flex; align-items: center; gap: 8px; padding: 7px 8px 7px 10px; }
+.season-picker label { font-size: 12px; color: #64748b; }
+.season-picker select { border: 0; background: transparent; max-width: 250px; outline-offset: 3px; }
+#player-key { position: absolute; top: 16px; right: 16px; display: flex; gap: 8px; padding: 7px; }
+.player { display: flex; align-items: center; gap: 5px; font-size: 12px; }
+.key-swatch { width: 7px; height: 7px; border-radius: 50%; }
+.player .portrait { width: 26px; height: 26px; }
+.icon-button { position: absolute; right: 16px; width: 38px; height: 38px; cursor: pointer; font-size: 18px; }
+#fit-season { top: 68px; }
+#trails-toggle { top: 112px; }
+#trails-toggle.active { background: #dbeafe; }
+.timeline { position: absolute; left: 16px; right: 16px; bottom: 16px; min-height: 78px; padding: 8px 12px 10px; }
+.timeline-row { height: 36px; display: flex; align-items: center; gap: 6px; }
+.control { width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; font-size: 18px; }
+.control:hover, .control:focus-visible { background: #f1f5f9; }
+.control.primary { background: #111827; color: white; }
+#current-time { margin-left: 6px; font-variant-numeric: tabular-nums; font-size: 13px; min-width: 170px; }
+.speed { margin-left: auto; border: 0; background: transparent; }
+#timeline-range { width: 100%; height: 22px; accent-color: #111827; cursor: pointer; }
+.status { position: absolute; top: 70px; left: 50%; transform: translateX(-50%); display: none; padding: 8px 12px; border-radius: 8px; background: rgba(17,24,39,.92); color: white; font-size: 13px; }
+.status.visible { display: block; }
+.status.error { background: #991b1b; }
+.portrait-marker { width: 58px; height: 58px; cursor: pointer; filter: drop-shadow(0 3px 5px rgba(15,23,42,.38)); animation: marker-in .18s ease-out; }
+.marker-ring { position: relative; width: 58px; height: 58px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 4px solid var(--ring, #fff); background: #fff; overflow: visible; box-shadow: 0 0 0 1px rgba(15,23,42,.25); }
+.marker-ring::after { content: ''; position: absolute; left: 50%; bottom: -10px; width: 12px; height: 12px; background: #fff; border-right: 2px solid rgba(15,23,42,.18); border-bottom: 2px solid rgba(15,23,42,.18); transform: translateX(-50%) rotate(45deg); z-index: -1; }
+.marker-ring.composite { border: 4px solid white; }
+.portrait { position: relative; display: inline-flex; width: 100%; height: 100%; align-items: center; justify-content: center; border-radius: 50%; overflow: hidden; background: #e5e7eb; }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+.portrait img.missing { display: none; }
+.portrait-fallback { font-size: 12px; font-weight: 700; color: #334155; }
+.composite .portrait { width: 50%; height: 100%; border-radius: 0; }
+.composite .portrait:first-child { border-radius: 50% 0 0 50%; }
+.composite .portrait:nth-child(2) { border-radius: 0 50% 50% 0; }
+.composite .portrait:nth-child(3) { position: absolute; right: 0; width: 34%; height: 34%; bottom: 0; border: 2px solid white; border-radius: 50%; }
+.overflow { position: absolute; z-index: 5; right: -5px; bottom: -5px; min-width: 22px; height: 22px; display: grid; place-items: center; border-radius: 12px; background: #111827; color: white; font-size: 11px; border: 2px solid white; }
+.maplibregl-popup.player-popup .maplibregl-popup-content { border-radius: 9px; padding: 9px 12px; font-size: 12px; box-shadow: 0 8px 24px rgba(15,23,42,.18); }
+.player-popup strong { display: block; margin-bottom: 3px; }
+.player-popup p { max-width: 220px; margin: 5px 0 0; color: #64748b; }
+@keyframes marker-in { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
+@media (max-width: 640px) {
+  .season-picker { top: 8px; left: 8px; }
+  #player-key { top: 8px; right: 8px; max-width: calc(100% - 260px); overflow: hidden; }
+  .player span:last-child { display: none; }
+  #fit-season { right: 8px; top: 58px; }
+  #trails-toggle { right: 8px; top: 102px; }
+  .timeline { left: 8px; right: 8px; bottom: 8px; }
+  #current-time { min-width: 0; flex: 1; }
+}
